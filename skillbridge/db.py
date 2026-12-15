@@ -1,4 +1,4 @@
-"""SQLite helpers: schema, connections, and job loading."""
+"""Database helpers (Postgres or SQLite): schema, connections, and job loading."""
 import json
 import sqlite3
 from contextlib import closing
@@ -49,7 +49,57 @@ CREATE TABLE IF NOT EXISTS applications (
 """
 
 
+IntegrityError = sqlite3.IntegrityError
+
+if config.DATABASE_URL:
+    import psycopg2
+    import psycopg2.extras
+
+    IntegrityError = psycopg2.IntegrityError
+
+
+class PostgresConnection:
+    """Gives a psycopg2 connection the small part of the sqlite3 interface this app uses."""
+
+    def __init__(self, url):
+        self.raw = psycopg2.connect(url, cursor_factory=psycopg2.extras.DictCursor)
+        self.raw.autocommit = False
+
+    def execute(self, sql, params=()):
+        cur = self.raw.cursor()
+        cur.execute(sql.replace("?", "%s"), params)
+        return cur
+
+    def executemany(self, sql, rows):
+        cur = self.raw.cursor()
+        cur.executemany(sql.replace("?", "%s"), rows)
+        return cur
+
+    def executescript(self, script):
+        script = script.replace("INTEGER PRIMARY KEY AUTOINCREMENT", "SERIAL PRIMARY KEY")
+        script = "\n".join(line.split("--")[0] for line in script.splitlines())
+        for statement in script.split(";"):
+            if statement.strip():
+                self.execute(statement)
+        self.raw.commit()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        if exc_type:
+            self.raw.rollback()
+        else:
+            self.raw.commit()
+        return False
+
+    def close(self):
+        self.raw.close()
+
+
 def connect():
+    if config.DATABASE_URL:
+        return PostgresConnection(config.DATABASE_URL)
     conn = sqlite3.connect(config.DATABASE)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
@@ -80,8 +130,8 @@ def load_jobs(source, skill_dict):
         for j in dedupe(source.fetch()):
             skills = sorted(skill_dict.extract(f"{j['title']} {j['description']}"))
             cur = conn.execute(
-                "INSERT OR IGNORE INTO jobs (title, company, location, description, apply_url, source, skills)"
-                " VALUES (?, ?, ?, ?, ?, ?, ?)",
+                "INSERT INTO jobs (title, company, location, description, apply_url, source, skills)"
+                " VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT DO NOTHING",
                 (j["title"], j["company"], j["location"], j["description"],
                  j.get("apply_url", ""), j.get("source", ""), json.dumps(skills)),
             )

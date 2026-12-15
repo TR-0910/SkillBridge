@@ -1,6 +1,5 @@
-"""SkillBridge: data-driven career guidance and upskilling (Flask + SQLite)."""
+"""SkillBridge: data-driven career guidance and upskilling (Flask)."""
 import functools
-import sqlite3
 from collections import Counter
 from datetime import datetime
 
@@ -99,13 +98,14 @@ def register():
         else:
             try:
                 with db.get_db() as conn:
-                    cur = conn.execute("INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)",
+                    cur = conn.execute("INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?) RETURNING id",
                                        (name, email, generate_password_hash(pw)))
+                    uid = cur.fetchone()["id"]
                 session.clear()
-                session["uid"] = cur.lastrowid
+                session["uid"] = uid
                 flash("Account created. Add your skills to see job matches.", "success")
                 return redirect(url_for("profile"))
-            except sqlite3.IntegrityError:
+            except db.IntegrityError:
                 flash("That email is already registered. Log in instead.", "danger")
     return render_template("auth.html", mode="register")
 

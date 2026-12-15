@@ -3,6 +3,8 @@ import os
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-change-me")
+# Set DATABASE_URL to use a hosted Postgres database; without it, a local SQLite file is used.
+DATABASE_URL = os.environ.get("DATABASE_URL", "")
 DATABASE = os.path.join(BASE_DIR, "career.db")
 MAX_CONTENT_LENGTH = 2 * 1024 * 1024     # resume uploads: 2 MB max
 JOBS_CSV = os.path.join(BASE_DIR, "data", "jobs.csv")
