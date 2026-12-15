@@ -10,25 +10,49 @@
   </div>
 </div>
 
-<form method="post" class="vstack gap-4">
+<div class="sb-card mb-4 resume-box">
+  <h2 class="h5 fw-bold mb-1">📄 Scan Your Resume</h2>
+  <p class="small text-muted mb-3">
+    Upload a PDF, DOCX or TXT resume and we will fill in your education, projects, certificates and
+    skill levels. You can review and edit everything before saving. The file is read once and not stored.
+  </p>
+  <form method="post" action="{{ url_for('scan_resume') }}" enctype="multipart/form-data"
+        class="d-flex flex-wrap gap-2 align-items-center">
+    <input class="form-control" style="max-width: 420px;" type="file" name="resume"
+           accept=".pdf,.docx,.txt" required aria-label="Resume file">
+    <button class="btn btn-primary fw-semibold">Scan &amp; Auto-fill</button>
+  </form>
+  <div class="small text-muted mt-2">
+    Tip: use clear headings such as <em>Education</em>, <em>Projects</em>, <em>Certifications</em>, <em>Skills</em>.
+  </div>
+</div>
+
+{% if scanned %}
+<div class="alert alert-info small">
+  Highlighted fields were filled from your resume. Skill levels are estimated from how often and where a
+  skill appears, so please correct anything that looks off, then press <strong>Save Profile</strong>.
+</div>
+{% endif %}
+
+<form method="post" action="{{ url_for('profile') }}" class="vstack gap-4">
   <div class="sb-card">
     <h2 class="h5 fw-bold mb-3">Academic & Department Details</h2>
     <div class="row g-3">
       <div class="col-md-6">
         <label class="form-label fw-semibold small" for="education">Degree, Branch & Semester</label>
-        <input class="form-control" id="education" name="education" value="{{ user['education'] }}" placeholder="e.g., B.E. in ECE / CSE">
+        <input class="form-control {{ 'autofilled' if 'education' in auto_fields }}" id="education" name="education" value="{{ user['education'] }}" placeholder="e.g., B.E. in ECE / CSE">
       </div>
       <div class="col-md-6">
         <label class="form-label fw-semibold small" for="interests">Career Aspirations & Interests</label>
-        <input class="form-control" id="interests" name="interests" value="{{ user['interests'] }}" placeholder="e.g., Embedded Systems, Software Development">
+        <input class="form-control {{ 'autofilled' if 'interests' in auto_fields }}" id="interests" name="interests" value="{{ user['interests'] }}" placeholder="e.g., Embedded Systems, Software Development">
       </div>
       <div class="col-md-6">
         <label class="form-label fw-semibold small" for="projects">Academic & Mini Projects</label>
-        <textarea class="form-control" id="projects" name="projects" rows="3" placeholder="e.g.,Vertical Course Projects, Hackathon...">{{ user['projects'] }}</textarea>
+        <textarea class="form-control {{ 'autofilled' if 'projects' in auto_fields }}" id="projects" name="projects" rows="3" placeholder="e.g.,Vertical Course Projects, Hackathon...">{{ user['projects'] }}</textarea>
       </div>
       <div class="col-md-6">
         <label class="form-label fw-semibold small" for="certificates">Certifications & Technical Workshops</label>
-        <textarea class="form-control" id="certificates" name="certificates" rows="3" placeholder="e.g., NPTEL, Coursera, Udemy...">{{ user['certificates'] }}</textarea>
+        <textarea class="form-control {{ 'autofilled' if 'certificates' in auto_fields }}" id="certificates" name="certificates" rows="3" placeholder="e.g., NPTEL, Coursera, Udemy...">{{ user['certificates'] }}</textarea>
       </div>
     </div>
   </div>
@@ -48,8 +72,8 @@
         <div class="row g-3">
         {% for s in skills %}
           <div class="col-6 col-md-4 col-lg-3">
-            <label class="form-label small fw-semibold mb-1 text-dark text-truncate d-block" for="s-{{ loop.index }}-{{ cat|replace(' ','') }}" title="{{ s }}">{{ s }}</label>
-            <select class="form-select form-select-sm lv-{{ mine.get(s, 0) }}" id="s-{{ loop.index }}-{{ cat|replace(' ','') }}" name="skill::{{ s }}">
+            <label class="form-label small fw-semibold mb-1 text-dark text-truncate d-block" for="s-{{ loop.index }}-{{ cat|replace(' ','') }}" title="{{ s }}">{{ s }}{% if s in auto %} <span class="auto-tag">auto</span>{% endif %}</label>
+            <select class="form-select form-select-sm lv-{{ mine.get(s, 0) }} {{ 'autofilled' if s in auto }}" id="s-{{ loop.index }}-{{ cat|replace(' ','') }}" name="skill::{{ s }}">
               {% for v, label in levels.items() %}
                 <option value="{{ v }}" {{ "selected" if mine.get(s, 0) == v }}>{{ label }}</option>
               {% endfor %}
