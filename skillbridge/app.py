@@ -33,8 +33,8 @@ def get_recommender():
 
 def bootstrap_data():
     db.init_db()
-    if not db.all_jobs():
-        db.load_jobs(CSVJobSource(), skill_dict)
+    # Safe to run on every start: duplicates are ignored, so rows added to jobs.csv show up automatically.
+    db.load_jobs(CSVJobSource(), skill_dict)
 
 
 bootstrap_data()

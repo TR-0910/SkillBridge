@@ -16,8 +16,12 @@ class CSVJobSource(JobSource):
         self.path = path
 
     def fetch(self):
-        with open(self.path, newline="", encoding="utf-8") as f:
-            return list(csv.DictReader(f))
+        with open(self.path, newline="", encoding="utf-8-sig") as f:
+            header = f.readline()
+            f.seek(0)
+            # data/jobs.csv is tab-separated; also accept a normal comma-separated file
+            delimiter = "\t" if header.count("\t") >= header.count(",") else ","
+            return list(csv.DictReader(f, delimiter=delimiter))
 
 
 class APIJobSource(JobSource):

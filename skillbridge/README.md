@@ -28,6 +28,25 @@ Set `SECRET_KEY` in your environment before sharing the app with anyone.
 | Application tracking (Saved, Applied, Interview, Selected/Rejected) | `/applications` routes |
 | Profile update recalculates the score | Scores are computed on request, so saving the profile is enough |
 
+## Domains covered
+
+The skill dictionary (`data/skills.csv`, 63 skills) and the sample jobs (`data/jobs.csv`, 60 roles) cover
+software, electronics and IoT, plus Aerospace & Aviation, Mechanical & Manufacturing, Electrical/Automotive/Energy,
+Chemical & Process, Civil & Construction, Design & Creative, and Business & Management.
+
+Roles tagged `sample-role` are illustrative examples for the prototype, not live openings; their apply
+links open a LinkedIn search for that role title.
+
+### Adding more
+- **Skill**: add a row to `data/skills.csv` (`category,skill,aliases`). Aliases are matched as whole words,
+  so avoid very short or generic aliases (e.g. `sem`, `automation`) that would match unrelated text.
+- **Job**: add a tab-separated row to `data/jobs.csv` and list its skills after `Requirements:` using the exact
+  skill names. New rows are loaded automatically on the next start (or run `flask --app app refresh-jobs`).
+  Do not open and re-save `jobs.csv` in Excel, which can replace the tabs.
+- **Course**: add a row to `data/courses.csv` (`skill` in lowercase, exactly as in `skills.csv`). Skills
+  without a curated row automatically show Coursera, NPTEL/Swayam and YouTube search links.
+- The database `career.db` is created and seeded on first run and is git-ignored; delete it to re-seed.
+
 ## Resume scanner (auto-fill)
 
 On **My Profile**, upload a PDF, DOCX or TXT resume (max 2 MB). `POST /profile/scan` reads it in memory,
