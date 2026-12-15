@@ -4,6 +4,7 @@ import os
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-change-me")
 DATABASE = os.path.join(BASE_DIR, "career.db")
+MAX_CONTENT_LENGTH = 2 * 1024 * 1024     # resume uploads: 2 MB max
 JOBS_CSV = os.path.join(BASE_DIR, "data", "jobs.csv")
 SKILLS_CSV = os.path.join(BASE_DIR, "data", "skills.csv")
 COURSES_CSV = os.path.join(BASE_DIR, "data", "courses.csv")

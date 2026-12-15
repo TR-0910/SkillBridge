@@ -12,6 +12,7 @@ import config
 import db
 from job_sources import CSVJobSource
 from recommender import CourseCatalog, Recommender
+from resume_parser import ResumeError, parse_resume, read_text
 from skills import SkillDictionary
 
 app = Flask(__name__)
@@ -164,7 +165,56 @@ def profile():
                              [(user["id"], s, lv) for s, lv in new.items()])
         flash("Profile and skills saved. Your matches have been updated.", "success")
         return redirect(url_for("profile"))
-    return render_template("profile.html", user=user, groups=skill_dict.grouped(), mine=user_levels(user["id"]))
+    return render_template("profile.html", user=user, groups=skill_dict.grouped(),
+                           mine=user_levels(user["id"]), scanned=False, auto=set(), auto_fields=set())
+
+
+@app.route("/profile/scan", methods=["POST"])
+@login_required
+def scan_resume():
+    """Read an uploaded resume and PRE-FILL the profile form. Nothing is saved until the user
+    reviews the values and presses Save (the file itself is never stored)."""
+    user = current_user()
+    f = request.files.get("resume")
+    if not f or not f.filename:
+        flash("Choose a resume file first.", "danger")
+        return redirect(url_for("profile"))
+    try:
+        found = parse_resume(read_text(f.filename, f.read()), skill_dict)
+    except ResumeError as e:
+        flash(str(e), "danger")
+        return redirect(url_for("profile"))
+
+    mine = user_levels(user["id"])
+    merged, auto = dict(mine), set()
+    for skill, lv in found["skills"].items():          # never lower a level the user already set
+        if lv > merged.get(skill, 0):
+            merged[skill] = lv
+            auto.add(skill)
+    fields = {k: user[k] or "" for k in ("education", "interests", "projects", "certificates")}
+    auto_fields = set()
+    for k in fields:
+        if found[k]:
+            fields[k] = found[k]
+            auto_fields.add(k)
+
+    nothing_found = not found["skills"] and not any(found[k] for k in fields)
+    if nothing_found:
+        flash("The resume was read, but no known skills or sections were found. "
+              "Make sure it has headings like Education, Projects, Certifications.", "warning")
+    elif not auto and not auto_fields:
+        flash("Resume scanned. Your profile already has these skills at the same or a higher level.", "info")
+    else:
+        flash(f"Resume scanned: {len(auto)} skills and {len(auto_fields)} text fields filled in. "
+              "Review them below, then press Save.", "info")
+    return render_template("profile.html", user=fields, groups=skill_dict.grouped(), mine=merged,
+                           scanned=True, auto=auto, auto_fields=auto_fields)
+
+
+@app.errorhandler(413)
+def too_large(_e):
+    flash("That file is too large. Resumes must be under 2 MB.", "danger")
+    return redirect(url_for("profile"))
 
 
 @app.route("/jobs")

@@ -34,3 +34,8 @@ class SkillDictionary:
     def extract(self, text):
         text = text or ""
         return {name for name, pat in self._patterns if pat.search(text)}
+
+    def count(self, text):
+        """{skill: number of mentions}, used by the resume scanner to guess a level."""
+        text = text or ""
+        return {name: len(pat.findall(text)) for name, pat in self._patterns}
