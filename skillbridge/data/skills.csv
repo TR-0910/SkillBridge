@@ -27,3 +27,38 @@ Networks & Cloud,Cybersecurity,cyber security;information security;network secur
 Core & Professional,Git & GitHub,git;github;version control
 Core & Professional,Technical Communication,communication skills;presentation skills;technical writing
 Core & Professional,Problem Solving,analytical skills;problem-solving
+Aerospace & Aviation,Aerodynamics,aerodynamic;aerodynamic analysis;flight mechanics;wind tunnel;airfoil
+Aerospace & Aviation,Aircraft Structures & Materials,aircraft structures;airframe;composite materials;composites;aerospace materials
+Aerospace & Aviation,Propulsion Systems,propulsion;gas turbine;gas turbines;jet engine;aero engine;turbomachinery;rocket propulsion
+Aerospace & Aviation,Avionics & Flight Control,avionics;flight control;flight controls;autopilot;flight dynamics;navigation systems
+Aerospace & Aviation,UAV & Drone Systems,uav;uavs;drone;drones;unmanned aerial;ardupilot;px4
+Mechanical & Manufacturing,CAD Design,cad;solidworks;catia;creo;autodesk inventor;fusion 360;3d cad;computer aided design;computer-aided design
+Mechanical & Manufacturing,FEA & CFD Simulation,fea;cfd;finite element;finite element analysis;ansys;abaqus;computational fluid dynamics;openfoam
+Mechanical & Manufacturing,Thermal Engineering,thermodynamics;thermal engineering;thermal analysis;heat transfer;hvac;refrigeration;ic engines
+Mechanical & Manufacturing,Manufacturing & CNC,cnc;machining;manufacturing processes;gd&t;gdt;additive manufacturing;3d printing;lean manufacturing
+Mechanical & Manufacturing,Mechanical Design,machine design;mechanical design;strength of materials;design of machine elements;dynamics of machinery
+Mechanical & Manufacturing,Control Systems & PLC,plc;plcs;scada;dcs;control systems;control system;pid;process control;instrumentation;industrial automation
+Electrical Automotive & Energy,Power Systems & Smart Grid,power systems;power system;smart grid;transmission and distribution;substation;protection relays;load flow;etap
+Electrical Automotive & Energy,Renewable Energy,renewable energy;solar pv;solar energy;solar power;photovoltaic;wind energy;energy storage;pvsyst
+Electrical Automotive & Energy,Automotive & EV Systems,ev;evs;electric vehicle;electric vehicles;battery management;bms;powertrain;vehicle dynamics
+Chemical & Process,Process Simulation & Design,aspen;aspen plus;hysys;aspen hysys;process simulation;process design;chemcad;pfd;p&id;process flow diagram
+Chemical & Process,Unit Operations,unit operations;mass transfer;heat and mass transfer;distillation;heat exchanger;heat exchangers;fluid flow operations
+Chemical & Process,Chemical Reaction Engineering,reaction engineering;chemical reaction engineering;reactor design;chemical kinetics;catalysis
+Chemical & Process,Process Safety & HAZOP,hazop;process safety;process hazard analysis;pha;hazard identification;hse;ehs
+Chemical & Process,Lab Analysis & QC,lab analysis;laboratory analysis;hplc;gc-ms;spectroscopy;chromatography;quality control;analytical chemistry;titration
+Civil & Construction,AutoCAD & Drafting,autocad;civil 3d;drafting;2d drafting;engineering drawing;engineering drawings
+Civil & Construction,Structural Analysis & Design,structural analysis;structural design;staad;staad.pro;etabs;sap2000;rcc design;steel design
+Civil & Construction,Surveying & GIS,surveying;land surveying;total station;gis;qgis;arcgis;remote sensing;geospatial
+Civil & Construction,BIM & Revit,bim;revit;navisworks;building information modelling;building information modeling;tekla
+Civil & Construction,Construction Management,construction management;site supervision;site execution;project scheduling;primavera;ms project;construction planning
+Civil & Construction,Estimation & Costing,cost estimation;estimation and costing;quantity take-off;quantity surveyor;boq;bill of quantities;rate analysis;quantity estimation
+Civil & Construction,Geotechnical & Materials Testing,geotechnical;soil mechanics;foundation design;soil testing;material testing;concrete technology;concrete testing
+Design & Creative,Graphic Design,graphic design;photoshop;illustrator;indesign;adobe creative suite;canva;coreldraw;visual design
+Design & Creative,UI/UX Design,ui/ux;ui ux;ux design;ui design;user experience;figma;adobe xd;wireframing;wireframes;usability testing;user research
+Design & Creative,Typography & Branding,typography;branding;brand identity;logo design;brand design;visual identity;style guides
+Design & Creative,Video Editing & Motion Graphics,video editing;premiere pro;after effects;motion graphics;davinci resolve;final cut;video production
+Design & Creative,3D Modelling & Animation,blender;3d modelling;3d modeling;3d animation;maya;3ds max;zbrush
+Business & Management,Project Management,project management;pmp;agile;scrum;stakeholder management;jira
+Business & Management,Business Analysis,business analysis;business analyst;requirement gathering;requirements gathering;process mapping;user stories
+Business & Management,Supply Chain & Logistics,supply chain;logistics;procurement;inventory management;warehouse management;demand planning
+Business & Management,Digital Marketing,digital marketing;seo;social media marketing;google analytics;content marketing;google ads;email marketing;performance marketing
