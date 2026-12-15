@@ -1,13 +1,40 @@
 :root {
-  --ink: #0f172a;
-  --muted: #64748b;
-  --paper: #f8fafc;
-  --card-bg: #ffffff;
-  --line: #e2e8f0;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --accent-subtle: #eff6ff;
-  
+  /* Cream & navy palette */
+  --ink: #2b2620;
+  --muted: #6b6256;
+  --paper: #faf6ee;
+  --card-bg: #fffdf8;
+  --surface-alt: #f1eadb;
+  --line: #e4dac5;
+  --line-strong: #d3c6aa;
+  --accent: #1f3a5f;
+  --accent-hover: #162c49;
+  --accent-subtle: #ece6d6;
+  --accent-rgb: 31, 58, 95;
+  --shadow-rgb: 74, 56, 28;
+
+  /* Bootstrap overrides so utility classes match the theme */
+  --bs-body-bg: #faf6ee;
+  --bs-body-color: #2b2620;
+  --bs-border-color: #e4dac5;
+  --bs-primary: #1f3a5f;
+  --bs-primary-rgb: 31, 58, 95;
+  --bs-link-color: #1f3a5f;
+  --bs-link-hover-color: #162c49;
+  --bs-light: #f1eadb;
+  --bs-light-rgb: 241, 234, 219;
+  --bs-white: #fffdf8;
+  --bs-white-rgb: 255, 253, 248;
+  --bs-secondary-color: rgba(43, 38, 32, 0.7);
+  --bs-secondary-bg: #f1eadb;
+  --bs-tertiary-bg: #f6f0e2;
+  --bs-light-bg-subtle: #f6f0e2;
+  --bs-info-bg-subtle: #ece6d6;
+  --bs-info-border-subtle: #d3c6aa;
+  --bs-info-text-emphasis: #1f3a5f;
+
+  --gold: #b8893b;
+
   /* Status Colors */
   --m: #10b981; /* Matched: Emerald */
   --m-bg: #ecfdf5;
@@ -25,11 +52,11 @@
 body {
   font-family: "Public Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   color: var(--ink);
-  background-color: #f1f5f9;
-  background-image: 
-    radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.08) 0px, transparent 45%),
-    radial-gradient(at 100% 0%, rgba(14, 165, 233, 0.07) 0px, transparent 40%),
-    radial-gradient(at 50% 100%, rgba(226, 232, 240, 0.6) 0px, transparent 50%);
+  background-color: #faf6ee;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(184, 137, 59, 0.08) 0px, transparent 45%),
+    radial-gradient(at 100% 0%, rgba(31, 58, 95, 0.05) 0px, transparent 40%),
+    radial-gradient(at 50% 100%, rgba(228, 218, 197, 0.7) 0px, transparent 50%);
   background-attachment: fixed;
   min-height: 100vh;
   display: flex;
@@ -58,11 +85,11 @@ a:hover {
 
 /* Navigation */
 .sb-nav {
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 253, 248, 0.94);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 1px 3px rgba(var(--shadow-rgb), 0.06);
 }
 
 .sb-nav .navbar-brand {
@@ -74,7 +101,7 @@ a:hover {
 
 .sb-nav .nav-link {
   font-weight: 500;
-  color: #334155;
+  color: #4a4237;
   padding: 0.5rem 0.85rem;
   border-radius: 6px;
   transition: all 0.15s ease;
@@ -91,7 +118,7 @@ a:hover {
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 1.5rem;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+  box-shadow: 0 4px 12px rgba(var(--shadow-rgb), 0.05);
   transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
@@ -105,13 +132,13 @@ a:hover {
   border-radius: 10px;
   padding: 1.25rem 1.4rem;
   margin-bottom: 0.9rem;
-  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.02);
+  box-shadow: 0 2px 4px rgba(var(--shadow-rgb), 0.04);
   transition: all 0.2s ease;
 }
 
 .job-card:hover {
-  border-color: #cbd5e1;
-  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+  border-color: var(--line-strong);
+  box-shadow: 0 6px 16px rgba(var(--shadow-rgb), 0.10);
   transform: translateY(-1px);
 }
 
@@ -142,17 +169,18 @@ a:hover {
 /* Form Controls */
 .form-control, .form-select {
   border-radius: 8px;
-  border-color: #cbd5e1;
+  border-color: var(--line-strong);
+  background-color: #fffdf8;
   padding: 0.55rem 0.85rem;
 }
 
 .form-control:focus, .form-select:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  box-shadow: 0 0 0 3px rgba(31, 58, 95, 0.15);
 }
 
 :focus-visible {
-  outline: 3px solid rgba(37, 99, 235, 0.35);
+  outline: 3px solid rgba(31, 58, 95, 0.35);
   outline-offset: 2px;
 }
 
@@ -175,7 +203,7 @@ a:hover {
   display: flex;
   height: 9px;
   margin: 0.65rem 0 0.45rem;
-  background: #e2e8f0;
+  background: #e4dac5;
   border-radius: 6px;
   overflow: hidden;
 }
@@ -250,8 +278,8 @@ a:hover {
 
 /* Empty State & Callout Box */
 .empty {
-  background: #ffffff;
-  border: 2px dashed #cbd5e1;
+  background: #fffdf8;
+  border: 2px dashed var(--line-strong);
   padding: 2.5rem 1.5rem;
   border-radius: 12px;
   text-align: center;
@@ -280,7 +308,7 @@ select.lv-0 {
 /* Footer Styling */
 .sb-footer {
   margin-top: auto;
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(241, 234, 219, 0.85);
   border-top: 1px solid var(--line);
   padding: 1.5rem 0;
   font-size: 0.85rem;
@@ -302,3 +330,15 @@ select.lv-0 {
   padding: 0 4px;
   vertical-align: middle;
 }
+
+
+/* Bootstrap component tweaks for the cream theme */
+.btn-primary { --bs-btn-color: #faf6ee; --bs-btn-hover-color: #faf6ee; --bs-btn-active-border-color: var(--accent-hover); }
+.btn-outline-primary { --bs-btn-hover-color: #faf6ee; --bs-btn-active-bg: var(--accent); --bs-btn-active-border-color: var(--accent); --bs-btn-active-color: #faf6ee; }
+.bg-primary { background-color: var(--accent) !important; }
+.text-primary { color: var(--accent) !important; }
+.badge.bg-white, .badge.bg-light { background-color: #fffdf8 !important; border-color: var(--line) !important; }
+.table { --bs-table-bg: transparent; --bs-table-hover-bg: #f6f0e2; --bs-table-border-color: var(--line); }
+.table-light { --bs-table-bg: #f1eadb; --bs-table-color: var(--ink); --bs-table-border-color: var(--line); }
+.alert-info { --bs-alert-bg: #ece6d6; --bs-alert-border-color: #d3c6aa; --bs-alert-color: #1f3a5f; }
+.form-control::placeholder { color: #9a8f7c; }
