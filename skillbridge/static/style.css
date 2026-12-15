@@ -286,3 +286,19 @@ select.lv-0 {
   font-size: 0.85rem;
   color: var(--muted);
 }
+
+/* Resume scanner: fields that were auto-filled */
+.autofilled {
+  background-color: #fffbeb !important;
+  border-color: #f59e0b !important;
+}
+.auto-tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #92400e;
+  background: #fef3c7;
+  border-radius: 4px;
+  padding: 0 4px;
+  vertical-align: middle;
+}
