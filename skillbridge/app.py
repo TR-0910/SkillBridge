@@ -1,4 +1,4 @@
-"""SkillBridge: data-driven career guidance and upskilling (Flask)."""
+
 import functools
 from collections import Counter
 from datetime import datetime
